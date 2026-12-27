@@ -1,0 +1,13 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}没有权限 · 罗梓浩的博客{% endblock %}
+
+{% block content %}
+<article class="form-page">
+    <h1>不能编辑这篇文章</h1>
+    <p class="form-hint">只有文章作者本人可以修改自己的文章。</p>
+    <div class="form-actions">
+        <a class="button" href="{% url 'blogs:home' %}">返回首页</a>
+    </div>
+</article>
+{% endblock %}

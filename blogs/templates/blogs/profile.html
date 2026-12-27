@@ -1,0 +1,34 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+
+{% block title %}设置头像 · 罗梓浩的博客{% endblock %}
+
+{% block content %}
+<article class="form-page login-page">
+    <h1>设置头像</h1>
+    <p class="form-hint">上传一张图片替换默认头像；不设置时显示默认头像。</p>
+
+    <form method="post" enctype="multipart/form-data" class="post-form">
+        {% csrf_token %}
+        <div class="field">
+            <span class="field-label">当前头像</span>
+            <div class="avatar-preview-wrap">
+                {% if profile.avatar %}
+                    <img class="avatar avatar-preview" src="{{ profile.avatar.url }}" alt="当前头像">
+                {% else %}
+                    <img class="avatar avatar-preview" src="{% static 'blogs/default-avatar.png' %}" alt="默认头像">
+                {% endif %}
+            </div>
+        </div>
+        <div class="field">
+            <label for="{{ form.avatar.id_for_label }}">{{ form.avatar.label }}</label>
+            {{ form.avatar }}
+            {{ form.avatar.errors }}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">保存头像</button>
+            <a class="text-link" href="{% url 'blogs:home' %}">取消</a>
+        </div>
+    </form>
+</article>
+{% endblock %}

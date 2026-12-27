@@ -1,0 +1,23 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }} · 罗梓浩的博客{% endblock %}
+
+{% block content %}
+<article class="article-page">
+    <div class="article-head">
+        <p class="meta">{{ post.date_added|date:"Y-m-d" }} · 作者：{{ post.owner.get_full_name|default:post.owner.get_username }}</p>
+        <h1>{{ post.title }}</h1>
+    </div>
+
+    <div class="article-body">
+        {{ post.text|linebreaks }}
+    </div>
+
+    <div class="article-actions">
+        <a class="text-link" href="{% url 'blogs:home' %}">← 返回文章列表</a>
+        {% if can_edit %}
+            <a class="button secondary" href="{% url 'blogs:edit_post' post.pk %}">编辑这篇文章</a>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}

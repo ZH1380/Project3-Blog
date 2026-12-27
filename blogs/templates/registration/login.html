@@ -1,0 +1,34 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}登录 · 罗梓浩的博客{% endblock %}
+
+{% block content %}
+<article class="form-page login-page">
+    <h1>登录</h1>
+    <p class="form-hint">登录后可以发表新文章，并编辑自己写的文章。</p>
+
+    {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" class="post-form">
+        {% csrf_token %}
+        <div class="field">
+            <label for="{{ form.username.id_for_label }}">用户名</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+        <div class="field">
+            <label for="{{ form.password.id_for_label }}">密码</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="form-actions">
+            <button type="submit" class="button">登录</button>
+            <a class="text-link" href="{% url 'register' %}">没有账号？注册</a>
+            <a class="text-link" href="{% url 'blogs:home' %}">返回首页</a>
+        </div>
+    </form>
+</article>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}编辑文章 · 罗梓浩的博客{% endblock %}
+
+{% block content %}
+<article class="form-page">
+    <h1>编辑文章</h1>
+    <p class="form-hint">修改后会更新《{{ post.title }}》这一篇文章，不会新增一篇。</p>
+
+    <form method="post" class="post-form">
+        {% csrf_token %}
+        <div class="field">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+        <div class="field">
+            <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+            {{ form.text }}
+            {{ form.text.errors }}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">保存修改</button>
+            <a class="text-link" href="{% url 'blogs:detail' post.pk %}">取消</a>
+        </div>
+    </form>
+</article>
+{% endblock %}
